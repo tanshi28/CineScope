@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════════════════════════════════
+   CineScope — Movie Row Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+.movie-row {
+  position: relative;
+}
+
+.movie-row__emoji {
+  display: inline-flex;
+  font-size: 1.35rem;
+}
+
+.movie-row__track-wrapper {
+  position: relative;
+}
+
+.movie-row__scroll {
+  padding-bottom: 16px;
+}
+
+/* Floating Navigation Buttons on Row Track */
+.movie-row__nav-btn {
+  position: absolute;
+  top: calc(50% - 20px);
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 13, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all var(--transition);
+  opacity: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.movie-row__track-wrapper:hover .movie-row__nav-btn {
+  opacity: 1;
+}
+
+.movie-row__nav-btn:hover {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: #fff;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 20px var(--accent-purple-glow);
+}
+
+.movie-row__nav-btn--left {
+  left: -18px;
+}
+.movie-row__nav-btn--right {
+  right: -18px;
+}
+
+@media (max-width: 768px) {
+  .movie-row__nav-btn {
+    display: none;
+  }
+}
+
+/* Error State */
+.movie-row__error-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  border-radius: var(--radius-md);
+  color: #fca5a5;
+  margin-top: 10px;
+}
+
+.movie-row__error-icon {
+  color: var(--accent-rose);
+  flex-shrink: 0;
+}
+
+.movie-row__error-text {
+  flex: 1;
+}
+
+.movie-row__error-title {
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.movie-row__error-desc {
+  font-size: 0.82rem;
+  color: #fca5a5;
+}

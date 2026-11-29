@@ -1,0 +1,90 @@
+/* ═══════════════════════════════════════════════════════════════════
+   CineScope — Recommendations Section Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+.recommendations {
+  position: relative;
+}
+
+.recommendations__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recommendations__sparkle-icon {
+  color: var(--accent-purple);
+  filter: drop-shadow(0 0 10px var(--accent-purple-glow));
+}
+
+.recommendations__reason-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  width: fit-content;
+}
+
+.recommendations__reason-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-purple);
+  box-shadow: 0 0 8px var(--accent-purple);
+}
+
+.recommendations__track-wrapper {
+  position: relative;
+}
+
+.recommendations__nav-btn {
+  position: absolute;
+  top: calc(50% - 20px);
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 13, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all var(--transition);
+  opacity: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.recommendations__track-wrapper:hover .recommendations__nav-btn {
+  opacity: 1;
+}
+
+.recommendations__nav-btn:hover {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: #fff;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 20px var(--accent-purple-glow);
+}
+
+.recommendations__nav-btn--left {
+  left: -18px;
+}
+.recommendations__nav-btn--right {
+  right: -18px;
+}
+
+@media (max-width: 768px) {
+  .recommendations__nav-btn {
+    display: none;
+  }
+}

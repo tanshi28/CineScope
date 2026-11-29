@@ -1,0 +1,20 @@
+.spinner-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px;
+}
+.spinner-wrap--full {
+  min-height: 60vh;
+}
+.spinner-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.spinner {
+  animation: spin 1.2s linear infinite;
+}
+.spinner__track { stroke: rgba(139,92,246,0.15); }
+.spinner__path  { stroke: var(--accent-purple); stroke-dasharray: 80; stroke-dashoffset: 60; }

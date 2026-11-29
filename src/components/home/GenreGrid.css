@@ -1,0 +1,106 @@
+/* ═══════════════════════════════════════════════════════════════════
+   CineScope — Genre Grid Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.genre-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: var(--genre-gradient);
+  padding: 24px 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.genre-card__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.genre-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 25px rgba(139, 92, 246, 0.3);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.genre-card:hover .genre-card__glow {
+  opacity: 1;
+}
+
+.genre-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.genre-card__icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+  transition: transform var(--transition);
+}
+.genre-card:hover .genre-card__icon {
+  transform: scale(1.15) rotate(6deg);
+}
+
+.genre-card__name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.genre-card__explore {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.25s ease;
+}
+.genre-card:hover .genre-card__explore {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .genre-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .genre-card {
+    padding: 18px 10px;
+  }
+  .genre-card__icon {
+    font-size: 1.8rem;
+  }
+  .genre-card__name {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .genre-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
