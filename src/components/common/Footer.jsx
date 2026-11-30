@@ -46,7 +46,6 @@ export default function Footer() {
               <li><Link to="/register">Join CineScope</Link></li>
               <li><Link to="/watchlist">My Watchlist</Link></li>
               <li><Link to="/profile">Your Profile</Link></li>
-              <li><Link to="/syllabus">Syllabus & UI/UX Architecture</Link></li>
             </ul>
           </div>
           <div className="footer__col">
