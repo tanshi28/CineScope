@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Star, Clock, Calendar, Bookmark, BookmarkCheck,
-  Play, ChevronLeft, Users, Award, MessageSquarePlus, Sparkles,
+  Play, ChevronLeft, Users, Award, MessageSquarePlus, Sparkles, Ticket,
 } from 'lucide-react';
 import {
   getMovieDetails,
@@ -18,6 +18,7 @@ import ReviewSection from '../components/movie/ReviewSection';
 import { DetailSkeleton } from '../components/common/LoadingSkeleton';
 import MovieCard from '../components/common/MovieCard';
 import TrailerModal from '../components/common/TrailerModal';
+import MovieTicketModal from '../components/common/MovieTicketModal';
 import './MovieDetail.css';
 
 export default function MovieDetail() {
@@ -39,6 +40,7 @@ export default function MovieDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [trailerOpen, setTrailerOpen] = useState(false);
+  const [ticketOpen, setTicketOpen] = useState(false);
   const [userRating, setUserRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
   const [openReviewTrigger, setOpenReviewTrigger] = useState(0);
@@ -277,6 +279,15 @@ export default function MovieDetail() {
                 <MessageSquarePlus size={19} />
                 <span>Write a Review</span>
               </button>
+
+              <button
+                className="btn btn-outline btn-lg detail__ticket-btn"
+                onClick={() => setTicketOpen(true)}
+                title="Generate Souvenir Pass via HTML5 Canvas API"
+              >
+                <Ticket size={19} />
+                <span>VIP Cinema Pass</span>
+              </button>
             </div>
 
             {/* Watchlist Status Switcher */}
@@ -370,6 +381,14 @@ export default function MovieDetail() {
           trailerKey={trailer}
           title={movie.title}
           onClose={() => setTrailerOpen(false)}
+        />
+      )}
+
+      {/* HTML5 Canvas VIP Ticket Modal (HTML5.pptx slide 24-27) */}
+      {ticketOpen && (
+        <MovieTicketModal
+          movie={movie}
+          onClose={() => setTicketOpen(false)}
         />
       )}
     </main>

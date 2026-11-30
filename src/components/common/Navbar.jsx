@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { Search, Menu, X, Film, User, LogOut, Bookmark, Compass, Sparkles, ChevronDown } from 'lucide-react';
+import { Search, Menu, X, Film, User, LogOut, Bookmark, Compass, Sparkles, ChevronDown, BookOpen } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import './Navbar.css';
 
@@ -73,6 +73,7 @@ export default function Navbar() {
     { to: '/explore', label: 'Explore', icon: <Compass size={16} /> },
     { to: '/genres', label: 'Genres', icon: <Sparkles size={16} /> },
     { to: '/watchlist', label: 'My Watchlist', icon: <Bookmark size={16} />, badge: watchlist.length },
+    { to: '/syllabus', label: 'Syllabus', icon: <BookOpen size={16} /> },
   ];
 
   return (

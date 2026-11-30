@@ -14,6 +14,7 @@ const Profile    = lazy(() => import('./pages/Profile'));
 const Login      = lazy(() => import('./pages/Login'));
 const Register   = lazy(() => import('./pages/Register'));
 const GenrePage  = lazy(() => import('./pages/GenrePage'));
+const SyllabusPage = lazy(() => import('./pages/SyllabusPage'));
 const NotFound   = lazy(() => import('./pages/NotFound'));
 
 const ProtectedRoute = ({ children }) => {
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/"           element={<Home />} />
           <Route path="/explore"    element={<Explore />} />
           <Route path="/genres"     element={<GenrePage />} />
+          <Route path="/syllabus"   element={<SyllabusPage />} />
           <Route path="/movie/:id"  element={<MovieDetail />} />
           <Route path="/login"      element={<Login />} />
           <Route path="/register"   element={<Register />} />

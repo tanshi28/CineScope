@@ -1,0 +1,137 @@
+/* CinemaAudio.css - HTML5 Audio Experience styling */
+.cinema-audio {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.cinema-audio:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.15);
+}
+
+.cinema-audio__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cinema-audio__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.cinema-audio__icon {
+  color: var(--accent-purple-light);
+  flex-shrink: 0;
+}
+
+.cinema-audio__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.cinema-audio__sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cinema-audio__sub code {
+  color: var(--accent-purple-light);
+  background: rgba(139, 92, 246, 0.1);
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+}
+
+.cinema-audio__status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.cinema-audio__status-badge--active {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.3);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.cinema-audio__controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.cinema-audio__play-btn {
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.cinema-audio__volume-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--bg-card);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+}
+
+.cinema-audio__mute-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.cinema-audio__mute-btn:hover {
+  color: var(--accent-purple-light);
+}
+
+.cinema-audio__slider {
+  accent-color: var(--accent-purple);
+  cursor: pointer;
+  width: 90px;
+  height: 5px;
+}
+
+.cinema-audio__volume-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 32px;
+}
+
+.cinema-audio__native-elem {
+  display: none;
+}
+
+.cinema-audio__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}

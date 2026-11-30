@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Star, Trash2, Eye, Clock, BookmarkCheck, ArrowRight,
-  Bookmark, LayoutGrid, List, Sparkles,
+  Bookmark, LayoutGrid, List, Sparkles, Move,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getPosterUrl } from '../services/tmdb';
@@ -17,9 +17,10 @@ const STATUS_OPTIONS = [
 ];
 
 export default function Watchlist() {
-  const { watchlist, removeMovie, updateMovieStatus } = useApp();
+  const { watchlist, removeMovie, updateMovieStatus, notify } = useApp();
   const [filter, setFilter] = useState('all');
   const [viewMode, setViewMode] = useState('list'); // 'grid' or 'list'
+  const [dragOverTab, setDragOverTab] = useState(null);
   const navigate = useNavigate();
 
   const filtered =
@@ -34,11 +35,44 @@ export default function Watchlist() {
     watched:  watchlist.filter((m) => m.status === 'watched').length,
   };
 
+  // HTML5 Drag and Drop Event Handlers (as taught in Lec4_JS.pptx slide 143-145)
+  const handleDragStart = (e, movie) => {
+    e.dataTransfer.setData('text/plain', String(movie.id));
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  const handleTabDragOver = (e, tabValue) => {
+    e.preventDefault();
+    if (tabValue === 'all') return;
+    e.dataTransfer.dropEffect = 'move';
+    setDragOverTab(tabValue);
+  };
+
+  const handleTabDragLeave = () => {
+    setDragOverTab(null);
+  };
+
+  const handleTabDrop = (e, tabValue) => {
+    e.preventDefault();
+    setDragOverTab(null);
+    if (tabValue === 'all') return;
+
+    const movieId = Number(e.dataTransfer.getData('text/plain'));
+    if (!movieId) return;
+
+    const targetMovie = watchlist.find((m) => m.id === movieId);
+    if (targetMovie && targetMovie.status !== tabValue) {
+      updateMovieStatus(movieId, tabValue);
+      const label = tabValue === 'want' ? 'Want to Watch' : tabValue === 'watching' ? 'Watching' : 'Watched';
+      notify(`Moved "${targetMovie.title}" to ${label}! 🎬`);
+    }
+  };
+
   return (
     <main className="page watchlist-page">
       <div className="container">
-        {/* Header */}
-        <div className="watchlist__header">
+        {/* Header Section */}
+        <header className="watchlist__header">
           <div>
             <div className="watchlist__badge">
               <Sparkles size={13} />
@@ -52,7 +86,7 @@ export default function Watchlist() {
 
           <div className="watchlist__header-actions">
             {/* View Mode Toggle */}
-            <div className="watchlist__view-toggle">
+            <div className="watchlist__view-toggle" role="group" aria-label="View layout switch">
               <button
                 className={`watchlist__view-btn ${viewMode === 'list' ? 'watchlist__view-btn--active' : ''}`}
                 onClick={() => setViewMode('list')}
@@ -75,20 +109,33 @@ export default function Watchlist() {
               <Bookmark size={16} /> Explore Movies
             </Link>
           </div>
-        </div>
+        </header>
 
-        {/* Status Tabs Bar */}
-        <div className="watchlist__tabs-bar">
-          {STATUS_OPTIONS.map(({ value, label }) => (
-            <button
-              key={value}
-              className={`watchlist__tab ${filter === value ? 'watchlist__tab--active' : ''}`}
-              onClick={() => setFilter(value)}
-            >
-              <span>{label}</span>
-              <span className="watchlist__tab-count">{counts[value]}</span>
-            </button>
-          ))}
+        {/* HTML5 Drag & Drop Target Status Tabs */}
+        <div className="watchlist__tabs-wrapper">
+          <div className="watchlist__tabs-bar" role="tablist">
+            {STATUS_OPTIONS.map(({ value, label }) => (
+              <button
+                key={value}
+                className={`watchlist__tab ${filter === value ? 'watchlist__tab--active' : ''} ${
+                  dragOverTab === value ? 'watchlist__tab--drag-over' : ''
+                }`}
+                onClick={() => setFilter(value)}
+                onDragOver={(e) => handleTabDragOver(e, value)}
+                onDragLeave={handleTabDragLeave}
+                onDrop={(e) => handleTabDrop(e, value)}
+                title={value !== 'all' ? 'Drag a card and drop here to change status' : ''}
+              >
+                <span>{label}</span>
+                <span className="watchlist__tab-count">{counts[value]}</span>
+              </button>
+            ))}
+          </div>
+
+          <p className="watchlist__dnd-hint">
+            <Move size={13} />
+            <span>Tip: Drag any movie card and drop it onto a status tab above (HTML5 Drag & Drop API).</span>
+          </p>
         </div>
 
         {/* Watchlist Content */}
@@ -117,11 +164,18 @@ export default function Watchlist() {
         ) : viewMode === 'grid' ? (
           <div className="watchlist__grid-view animate-fadein">
             {filtered.map((movie) => (
-              <MovieCard key={movie.id} movie={movie} size="lg" />
+              <div
+                key={movie.id}
+                draggable
+                onDragStart={(e) => handleDragStart(e, movie)}
+                className="watchlist__drag-wrapper"
+              >
+                <MovieCard movie={movie} size="lg" />
+              </div>
             ))}
           </div>
         ) : (
-          <div className="watchlist__list-view animate-fadein">
+          <section className="watchlist__list-view animate-fadein" aria-label="Watchlist list view">
             {filtered.map((movie) => (
               <WatchlistRowItem
                 key={movie.id}
@@ -129,25 +183,31 @@ export default function Watchlist() {
                 onRemove={removeMovie}
                 onStatusChange={updateMovieStatus}
                 onClick={() => navigate(`/movie/${movie.id}`)}
+                onDragStart={(e) => handleDragStart(e, movie)}
               />
             ))}
-          </div>
+          </section>
         )}
       </div>
     </main>
   );
 }
 
-function WatchlistRowItem({ movie, onRemove, onStatusChange, onClick }) {
+function WatchlistRowItem({ movie, onRemove, onStatusChange, onClick, onDragStart }) {
   const [imgError, setImgError] = useState(false);
   const poster = !imgError && movie.poster_path ? getPosterUrl(movie.poster_path) : null;
   const rating = movie.vote_average ? movie.vote_average.toFixed(1) : null;
-  const year = movie.release_date?.substring(0, 4);
+  const year = movie.release_date ? movie.release_date.substring(0, 4) : '';
 
   return (
-    <div className="wl-row-card">
-      {/* Poster */}
-      <div
+    <article
+      className="wl-row-card"
+      draggable
+      onDragStart={onDragStart}
+      aria-label={`${movie.title} watchlist item`}
+    >
+      {/* Poster Figure */}
+      <figure
         className="wl-row-card__poster"
         onClick={onClick}
         role="button"
@@ -164,27 +224,31 @@ function WatchlistRowItem({ movie, onRemove, onStatusChange, onClick }) {
             <Star size={10} fill="currentColor" /> {rating}
           </div>
         )}
-      </div>
+      </figure>
 
-      {/* Main Content */}
+      {/* Main Content Body */}
       <div className="wl-row-card__body">
-        <div className="wl-row-card__top">
+        <header className="wl-row-card__top">
           <div>
             <h3 className="wl-row-card__title" onClick={onClick}>
-              {movie.title}
+              <cite>{movie.title}</cite>
             </h3>
-            {year && <span className="wl-row-card__year">{year}</span>}
+            {year && (
+              <time className="wl-row-card__year" dateTime={movie.release_date}>
+                {year}
+              </time>
+            )}
           </div>
 
           <button
             className="btn btn-ghost btn-sm wl-row-card__delete-btn"
             onClick={() => onRemove(movie.id)}
             title="Remove from watchlist"
-            aria-label="Remove"
+            aria-label="Remove movie"
           >
             <Trash2 size={15} />
           </button>
-        </div>
+        </header>
 
         {movie.overview && (
           <p className="wl-row-card__overview">
@@ -195,7 +259,7 @@ function WatchlistRowItem({ movie, onRemove, onStatusChange, onClick }) {
         )}
 
         {/* Footer Meta & Status Pill Selector */}
-        <div className="wl-row-card__footer">
+        <footer className="wl-row-card__footer">
           <div className="wl-row-card__status-group">
             <span className="wl-row-card__status-title">Status:</span>
             <div className="wl-row-card__chips">
@@ -218,16 +282,16 @@ function WatchlistRowItem({ movie, onRemove, onStatusChange, onClick }) {
           </div>
 
           {movie.addedAt && (
-            <span className="wl-row-card__added-date">
+            <time className="wl-row-card__added-date" dateTime={movie.addedAt}>
               Added {new Date(movie.addedAt).toLocaleDateString('en-US', {
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',
               })}
-            </span>
+            </time>
           )}
-        </div>
+        </footer>
       </div>
-    </div>
+    </article>
   );
 }

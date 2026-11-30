@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   CineScope — Watchlist Page Styles
+   CineScope — Watchlist Page Styles (with HTML5 Drag and Drop)
    ═══════════════════════════════════════════════════════════════════ */
 
 .watchlist-page {
@@ -82,12 +82,18 @@
   box-shadow: 0 0 12px var(--accent-purple-glow);
 }
 
-/* Status Tabs */
+/* Status Tabs & Drag and Drop Target */
+.watchlist__tabs-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
 .watchlist__tabs-bar {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 32px;
 }
 
 .watchlist__tab {
@@ -115,6 +121,15 @@
   box-shadow: 0 0 16px rgba(139, 92, 246, 0.2);
 }
 
+/* Drag Over Highlight State (HTML5 Drag & Drop API) */
+.watchlist__tab--drag-over {
+  border: 2px dashed var(--accent-purple) !important;
+  background: rgba(139, 92, 246, 0.35) !important;
+  color: #fff !important;
+  transform: scale(1.08);
+  box-shadow: 0 0 25px var(--accent-purple-glow) !important;
+}
+
 .watchlist__tab-count {
   min-width: 22px;
   height: 22px;
@@ -130,6 +145,23 @@
 .watchlist__tab--active .watchlist__tab-count {
   background: var(--accent-purple);
   color: #fff;
+}
+
+.watchlist__dnd-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Dragging Support */
+.watchlist__drag-wrapper {
+  cursor: grab;
+}
+.watchlist__drag-wrapper:active {
+  cursor: grabbing;
 }
 
 /* Grid View */
@@ -155,6 +187,10 @@
   border-radius: var(--radius-md);
   padding: 16px;
   transition: all var(--transition);
+  cursor: grab;
+}
+.wl-row-card:active {
+  cursor: grabbing;
 }
 .wl-row-card:hover {
   border-color: var(--border-hover);
@@ -170,6 +206,7 @@
   background: var(--bg-elevated);
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  margin: 0;
 }
 .wl-row-card__poster img {
   width: 100%;
